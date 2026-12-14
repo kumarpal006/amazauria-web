@@ -23,6 +23,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.get('/', (_req, res) => {
+  res.json({
+    service: 'Amazauria Celebration OS API',
+    status: 'live',
+    frontend: 'https://amazuraria.netlify.app',
+    endpoints: ['/api/health', '/api/bookings', '/api/vendors', '/api/partners', '/api/pay/qr'],
+  });
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', service: 'amazauria-backend', timestamp: new Date().toISOString() });
 });
