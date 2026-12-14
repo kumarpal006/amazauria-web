@@ -36,6 +36,15 @@ app.post('/api/bookings', (req, res) => {
   res.status(201).json(entry);
 });
 
+app.patch('/api/bookings/:id', (req, res) => {
+  const db = readDB();
+  const idx = db.bookings.findIndex((b) => String(b.id) === String(req.params.id));
+  if (idx === -1) return res.status(404).json({ error: 'Booking not found' });
+  db.bookings[idx] = { ...db.bookings[idx], ...req.body, updatedAt: new Date().toISOString() };
+  writeDB(db);
+  res.json(db.bookings[idx]);
+});
+
 app.get('/api/vendors', (_req, res) => res.json(readDB().vendors));
 app.post('/api/vendors', (req, res) => {
   const db = readDB();
@@ -45,6 +54,15 @@ app.post('/api/vendors', (req, res) => {
   res.status(201).json(entry);
 });
 
+app.patch('/api/vendors/:id', (req, res) => {
+  const db = readDB();
+  const idx = db.vendors.findIndex((v) => String(v.id) === String(req.params.id));
+  if (idx === -1) return res.status(404).json({ error: 'Vendor not found' });
+  db.vendors[idx] = { ...db.vendors[idx], ...req.body, updatedAt: new Date().toISOString() };
+  writeDB(db);
+  res.json(db.vendors[idx]);
+});
+
 app.get('/api/partners', (_req, res) => res.json(readDB().partners));
 app.post('/api/partners', (req, res) => {
   const db = readDB();
@@ -52,6 +70,15 @@ app.post('/api/partners', (req, res) => {
   db.partners.unshift(entry);
   writeDB(db);
   res.status(201).json(entry);
+});
+
+app.patch('/api/partners/:id', (req, res) => {
+  const db = readDB();
+  const idx = db.partners.findIndex((p) => String(p.id) === String(req.params.id));
+  if (idx === -1) return res.status(404).json({ error: 'Partner not found' });
+  db.partners[idx] = { ...db.partners[idx], ...req.body, updatedAt: new Date().toISOString() };
+  writeDB(db);
+  res.json(db.partners[idx]);
 });
 
 app.post('/api/pay/qr', async (req, res) => {

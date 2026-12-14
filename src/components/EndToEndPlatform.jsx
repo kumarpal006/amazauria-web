@@ -48,7 +48,7 @@ export default function EndToEndPlatform() {
 
   const postToApi = async (endpoint, payload) => {
     try {
-      await fetch(`http://localhost:3001/api/${endpoint}`, {
+      await fetch(`https://amazauria-web.onrender.com/api/${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

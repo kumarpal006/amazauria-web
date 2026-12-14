@@ -10,7 +10,6 @@ redirects = []
 publish = "C:\\Users\\My\\.gemini\\antigravity\\scratch\\amazauria-web\\dist"
 publishOrigin = "ui"
 commandOrigin = "ui"
-base = "C:\\Users\\My\\.gemini\\antigravity\\scratch\\amazauria-web"
 command = "npm run build"
 
 [build.environment]
